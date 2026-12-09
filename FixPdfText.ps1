@@ -27,14 +27,17 @@ $speller = $null
 
 # Uses the spell checker built into WPF. Loaded only when a hyphen needs deciding (~2s).
 function Test-IsWord([string]$word) {
-    if (-not $script:speller) {
+    if ($null -eq $script:speller) {
         try {
             Add-Type -AssemblyName PresentationFramework
-            $script:speller = New-Object System.Windows.Controls.TextBox
-            $script:speller.Language = [System.Windows.Markup.XmlLanguage]::GetLanguage('en-US')
-            [System.Windows.Controls.SpellCheck]::SetIsEnabled($script:speller, $true)
-        } catch { return $false }   # no speller: keep the hyphen, which loses nothing
+            $tb = New-Object System.Windows.Controls.TextBox
+            $tb.Language = [System.Windows.Markup.XmlLanguage]::GetLanguage('en-US')
+            [System.Windows.Controls.SpellCheck]::SetIsEnabled($tb, $true)
+            $tb.Text = 'xqzjwk'   # probe: WPF returns -1 for all words if no dictionary is installed
+            $script:speller = if ($tb.GetNextSpellingErrorCharacterIndex(0, [System.Windows.Documents.LogicalDirection]::Forward) -ge 0) { $tb } else { $false }
+        } catch { $script:speller = $false }
     }
+    if ($script:speller -is [bool]) { return $false }   # no speller: keep the hyphen, which loses nothing
     $script:speller.Text = $word
     return $script:speller.GetNextSpellingErrorCharacterIndex(0, [System.Windows.Documents.LogicalDirection]::Forward) -lt 0
 }
