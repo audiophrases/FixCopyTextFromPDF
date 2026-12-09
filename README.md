@@ -38,11 +38,15 @@ A lightweight Windows utility that strips artificial hard line breaks from text 
 - **Global Hotkey:** **`Ctrl+Shift+V`** (Windows Explorer listens for shortcut keys assigned to `.lnk` files on the Desktop or in the Start Menu).
 - **Git Note:** The originally committed `FixPdfText.bat.lnk` (which pointed to `D:\Admin\FixCopyTextFromPDF\FixPdfText.bat` with `Ctrl+Shift+V`) is currently deleted in the working tree and superseded by the Desktop shortcut above.
 
-### Setting Up on Another Machine
+### One-File Installer (`Install-FixPdfText.bat`)
 
-1. Clone or copy this folder to a permanent location (e.g., `C:\Users\<User>\FixCopyTextFromPDF`).
-2. Create a shortcut to `FixPdfText.bat` on your **Desktop** (or in `%APPDATA%\Microsoft\Windows\Start Menu\Programs`).
-3. Open the shortcut's **Properties -> Shortcut** tab, set **Shortcut key** to `Ctrl+Shift+V`, and click **OK**.
+`Install-FixPdfText.bat` is a self-contained single-file setup and configuration manager (with `FixPdfText.ps1` and `FixPdfText.bat` embedded inside it). Copy that single file to any Windows PC and double-click it to:
+
+- **Check Status:** Detect whether the app files are installed/up to date in `%LOCALAPPDATA%\FixCopyTextFromPDF` and inspect any existing Desktop or Start Menu shortcuts and hotkeys.
+- **Quick Install / Repair (`[1]`):** Extract `FixPdfText.ps1` and `FixPdfText.bat` to `%LOCALAPPDATA%\FixCopyTextFromPDF`, create a Start Menu shortcut (keeping your Desktop clean), assign `Ctrl+Shift+V`, and run a self-test.
+- **Custom Install (`[2]`):** Choose between Start Menu or Desktop for the shortcut and set a custom hotkey.
+- **Self-Test (`[3]`):** Verify paragraph joining and de-hyphenation via `-Test` without modifying your clipboard.
+- **Uninstall (`[4]`):** Remove the installed folder and shortcuts.
 
 ## Usage
 
